@@ -1,16 +1,30 @@
-# ecommerce_app
+# eCommerce Mobile App - Task 9
 
-A new Flutter project.
+This project implements the core domain logic for an eCommerce mobile application using **Clean Architecture** and **Test-Driven Development (TDD)**.
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+## 🏗 Architecture
+The project follows Clean Architecture principles to ensure separation of concerns:
+- **Domain Layer**: Contains the core business logic (Entities, Use Cases, and Repository interfaces).
+- **Data Layer**: Handles data retrieval from remote or local sources (to be implemented).
+- **Presentation Layer**: UI and state management (to be implemented).
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🚀 Features (CRUD Operations)
+Implemented the following use cases for product management:
+* **InsertProduct**: Logic for adding new products to the catalog.
+* **GetProduct**: Logic for retrieving specific product details.
+* **UpdateProduct**: Logic for modifying existing product information.
+* **DeleteProduct**: Logic for removing products.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠 Tech Stack
+- **Flutter/Dart**
+- **Dartz**: For functional error handling (Either type).
+- **Equatable**: For value-based object comparison.
+- **Mockito**: For mocking dependencies in unit tests.
+
+## 🧪 Testing
+This project uses TDD. To run the unit tests for the domain layer, use:
+
+```bash
+flutter test
