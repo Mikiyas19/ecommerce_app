@@ -18,6 +18,9 @@ dependencies:
   # Value equality for Entities and Failures
   equatable: ^2.0.5
 
+  # Network connectivity detection for Task 13
+  internet_connection_checker:
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
