@@ -12,6 +12,11 @@ class ServerFailure extends Failure {
   const ServerFailure(super.message);
 }
 
+// Add these two classes:
+class CacheFailure extends Failure {
+  const CacheFailure(super.message);
+}
+
 class ConnectionFailure extends Failure {
   const ConnectionFailure(super.message);
 }
