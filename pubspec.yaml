@@ -20,6 +20,7 @@ dependencies:
 
   # Network connectivity detection for Task 13
   internet_connection_checker:
+  shared_preferences:
 
 dev_dependencies:
   flutter_test:
