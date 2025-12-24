@@ -1,6 +1,6 @@
-import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/error/exception.dart';
+import '../../../../core/util/json_helper.dart'; // New Utility
 import '../models/product_model.dart';
 import 'product_local_data_source.dart';
 
@@ -15,10 +15,10 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
   Future<List<ProductModel>> getLastProducts() {
     final jsonString = sharedPreferences.getString(CACHED_PRODUCTS);
     if (jsonString != null) {
-      final List decodeJson = json.decode(jsonString);
-      return Future.value(decodeJson
-          .map((product) => ProductModel.fromJson(product))
-          .toList());
+      return Future.value(JsonHelper.jsonToList(
+          jsonString,
+              (json) => ProductModel.fromJson(json)
+      ));
     } else {
       throw CacheException();
     }
@@ -26,8 +26,9 @@ class ProductLocalDataSourceImpl implements ProductLocalDataSource {
 
   @override
   Future<void> cacheProducts(List<ProductModel> productsToCache) {
-    final String jsonString = json.encode(
-      productsToCache.map((product) => product.toJson()).toList(),
+    final String jsonString = JsonHelper.listToJson(
+        productsToCache,
+            (product) => product.toJson()
     );
     return sharedPreferences.setString(CACHED_PRODUCTS, jsonString);
   }
