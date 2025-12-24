@@ -1,81 +1,70 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../../../../core/constants/api_constants.dart';
 import '../../../../core/error/exception.dart';
 import '../models/product_model.dart';
 import 'product_remote_data_source.dart';
 
 class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   final http.Client client;
-  final String baseUrl = 'https://g5-flutter-learning-path-be.onrender.com/api/v1/products';
 
   ProductRemoteDataSourceImpl({required this.client});
+
+  /// Reusable helper to handle common response logic
+  dynamic _handleResponse(http.Response response, int successCode) {
+    if (response.statusCode == successCode) {
+      return json.decode(response.body)['data'];
+    } else {
+      throw ServerException();
+    }
+  }
 
   @override
   Future<List<ProductModel>> getProducts() async {
     final response = await client.get(
-      Uri.parse(baseUrl),
-      headers: {'Content-Type': 'application/json'},
+      Uri.parse(ApiConstants.baseUrl),
+      headers: ApiConstants.headers,
     );
-
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> decoded = json.decode(response.body);
-      final List data = decoded['data'];
-      return data.map((product) => ProductModel.fromJson(product)).toList();
-    } else {
-      throw ServerException();
-    }
+    final List data = _handleResponse(response, 200);
+    return data.map((product) => ProductModel.fromJson(product)).toList();
   }
 
   @override
   Future<ProductModel> getProduct(String id) async {
     final response = await client.get(
-      Uri.parse('$baseUrl/$id'),
-      headers: {'Content-Type': 'application/json'},
+      Uri.parse('${ApiConstants.baseUrl}/$id'),
+      headers: ApiConstants.headers,
     );
-
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> decoded = json.decode(response.body);
-      return ProductModel.fromJson(decoded['data']);
-    } else {
-      throw ServerException();
-    }
+    final data = _handleResponse(response, 200);
+    return ProductModel.fromJson(data);
   }
 
   @override
   Future<void> insertProduct(ProductModel product) async {
     final response = await client.post(
-      Uri.parse(baseUrl),
+      Uri.parse(ApiConstants.baseUrl),
       body: json.encode(product.toJson()),
-      headers: {'Content-Type': 'application/json'},
+      headers: ApiConstants.headers,
     );
-
-    if (response.statusCode != 201) {
-      throw ServerException();
-    }
+    _handleResponse(response, 201);
   }
 
   @override
   Future<void> updateProduct(ProductModel product) async {
     final response = await client.patch(
-      Uri.parse('$baseUrl/${product.id}'),
+      Uri.parse('${ApiConstants.baseUrl}/${product.id}'),
       body: json.encode(product.toJson()),
-      headers: {'Content-Type': 'application/json'},
+      headers: ApiConstants.headers,
     );
-
-    if (response.statusCode != 200) {
-      throw ServerException();
-    }
+    _handleResponse(response, 200);
   }
 
   @override
   Future<void> deleteProduct(String id) async {
     final response = await client.delete(
-      Uri.parse('$baseUrl/$id'),
-      headers: {'Content-Type': 'application/json'},
+      Uri.parse('${ApiConstants.baseUrl}/$id'),
+      headers: ApiConstants.headers,
     );
-
-    if (response.statusCode != 200) {
-      throw ServerException();
-    }
+    _handleResponse(response, 200);
   }
 }
